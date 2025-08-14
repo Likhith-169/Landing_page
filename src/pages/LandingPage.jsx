@@ -101,7 +101,6 @@ export default function LandingPage() {
   );
 }
 
-// styles object remains the same from your original code
 const styles = {
   page: {
     minHeight: "100vh",
