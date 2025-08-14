@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom"; // ✅ Added useNavigate for redirect
+import { Link, useNavigate } from "react-router-dom";
 import { auth } from "../firebase.config";
-import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth"; // ✅ Added Google login
+import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 
 export default function Login() {
   const [formData, setFormData] = useState({
@@ -9,7 +9,7 @@ export default function Login() {
     password: "",
   });
   const [errors, setErrors] = useState({});
-  const navigate = useNavigate(); // ✅ Hook for navigation after login
+  const navigate = useNavigate();
 
   const validate = () => {
     const newErrors = {};
@@ -42,8 +42,9 @@ export default function Login() {
           formData.password
         );
         console.log("User Logged In:", userCredential.user);
+        // ⭐ This is the line that redirects to the dashboard
         alert("Login Successful!");
-        navigate("/dashboard"); // ✅ Redirect after successful login
+        navigate("/dashboard");
       } catch (error) {
         console.error(error.message);
         alert(error.message);
@@ -51,13 +52,13 @@ export default function Login() {
     }
   };
 
-  // ✅ Added Google Sign-in handler
   const handleGoogleLogin = async () => {
     try {
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(auth, provider);
       console.log("Google User:", result.user);
-      navigate("/dashboard"); // Redirect after Google login
+      // ⭐ This is the line that redirects to the dashboard for Google login
+      navigate("/dashboard");
     } catch (error) {
       console.error(error.message);
       alert(error.message);
@@ -95,7 +96,6 @@ export default function Login() {
 
       <div style={styles.oauth}>
         <p>Or sign in with:</p>
-        {/* ✅ Google login button now actually works */}
         <button style={styles.oauthButton} onClick={handleGoogleLogin}>
           Google
         </button>
@@ -106,7 +106,7 @@ export default function Login() {
       <p>
         Don't have an account? <Link to="/register">Register</Link>
       </p>
-      
+
       <p>
         <Link to="/" style={styles.backLink}>← Back to Home</Link>
       </p>
